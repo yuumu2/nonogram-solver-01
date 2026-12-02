@@ -53,7 +53,8 @@ function solve(width: number, height: number, clues: number[][]): Int8Array {
   let work = 0;
   const side = stride - 2;
   // One unit per DFS node, propagated line, or weighted line pass.
-  const cap = side <= 30 ? 20_000 : side <= 50 ? 80_000 : 240_000;
+  // v2 rebalance: mediums had 40 work/cell versus ~57 for larges, and one stress puzzle needed 2.49x its 80,000 cap, so the medium cap is now 150,000. Search and guidance remain as in v1.
+  const cap = side <= 30 ? 20_000 : side <= 50 ? 150_000 : 240_000;
 
   function enqueue(line: number) {
     if (queued[line]) return;
